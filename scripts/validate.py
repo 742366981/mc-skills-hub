@@ -16,6 +16,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS_DIR = os.path.join(ROOT, "skills")
 
 REQUIRED_FRONTMATTER = ["name", "description"]
+# metadata.json 必填字段（与 CONTRIBUTING.md 第四章字段表一致）
+REQUIRED_METADATA = [
+    "name", "display_name", "version", "tags",
+    "source_file", "generated_file", "updated_at",
+]
+# 语义化版本 MAJOR.MINOR.PATCH
+SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 
 
 def sha256_file(path: str) -> str:
@@ -71,10 +78,32 @@ def validate_skill(skill_dir: str):
     results.append(check("frontmatter.name 与目录名一致", fm.get("name") == skill_id,
                          "name=%s 目录=%s" % (fm.get("name"), skill_id)))
 
-    meta = json.load(io.open(meta_path, "r", encoding="utf-8"))
+    try:
+        meta = json.load(io.open(meta_path, "r", encoding="utf-8"))
+    except Exception as e:
+        results.append(check("metadata.json 可解析", False, str(e)))
+        return results
+    results.append(check("metadata.json 可解析", True))
+
+    for k in REQUIRED_METADATA:
+        results.append(check("metadata.%s 非空" % k, bool(meta.get(k))))
+
     results.append(check("metadata.name 与目录名一致", meta.get("name") == skill_id,
                          "name=%s 目录=%s" % (meta.get("name"), skill_id)))
+    results.append(check("metadata.version 符合语义化版本",
+                         bool(SEMVER_RE.match(str(meta.get("version", "")))),
+                         "version=%s" % meta.get("version")))
+    results.append(check("metadata.generated_file 固定为 references/spec.md",
+                         meta.get("generated_file") == "references/spec.md",
+                         "generated_file=%s" % meta.get("generated_file")))
     results.append(check("metadata.spec_sha256 已记录", bool(meta.get("spec_sha256"))))
+
+    # SKILL.md 骨架与 metadata 的交叉一致性：防止两处手工字段各自漂移
+    for field in ("name", "display_name", "version"):
+        if fm.get(field) and meta.get(field):
+            results.append(check("SKILL.md 与 metadata 的 %s 一致" % field,
+                                 fm.get(field) == meta.get(field),
+                                 "SKILL.md=%s metadata=%s" % (fm.get(field), meta.get(field))))
 
     src_cfg = meta.get("source_file")
     src = os.path.join(skill_dir, src_cfg) if src_cfg else None

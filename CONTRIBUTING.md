@@ -57,8 +57,18 @@
 ## 五、提交前门禁
 
 ```bash
-python3 scripts/validate.py     # 必须通过（退出码 0）
-python3 scripts/build_index.py  # 索引与技能目录一致
+python3 scripts/sync_spec.py --all --check  # 源文档与技能包同步
+python3 scripts/validate.py                # 必须通过（退出码 0）
+python3 scripts/build_index.py             # 索引与技能目录一致
 ```
 
-`validate.py` 会检查：目录结构完整、frontmatter 必填字段齐全、`name` 与目录名一致、`source` 与 `references/spec.md` 内容一致、无版本号/日期污染产物命名。
+`.github/workflows/validate.yml` 会在 push 与 pull_request 时自动跑同一套门禁。CI 红了不要合并；本地先按上面三条命令复现再修。
+
+`validate.py` 会检查：
+
+- 目录结构完整：`SKILL.md`、`references/spec.md`、`source/`、`metadata.json` 齐全
+- `SKILL.md` frontmatter 必填字段（`name`、`description`）齐全，`name` 与目录名一致
+- `metadata.json` 必填字段齐全、可解析、`version` 符合 `MAJOR.MINOR.PATCH`、`generated_file` 固定为 `references/spec.md`
+- **交叉一致性**：`SKILL.md` 与 `metadata.json` 的 `name` / `display_name` / `version` 一致（防止两处手工字段各自漂移）
+- 源文档哈希与 `metadata.spec_sha256` 一致、`source/` 与 `references/spec.md` 内容一致
+- `SKILL.md` 未复制规范正文（规范章节标题指纹检测）
