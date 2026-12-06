@@ -12,6 +12,10 @@ import os
 import re
 import sys
 
+# 共享 frontmatter 解析器（零依赖，支持多行块/注释/值内冒号）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from frontmatter import parse_frontmatter
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS_DIR = os.path.join(ROOT, "skills")
 
@@ -38,20 +42,6 @@ def check(label, ok, detail=""):
     return bool(ok)
 
 
-def parse_frontmatter(text: str):
-    if not text.startswith("---"):
-        return None
-    m = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.S)
-    if not m:
-        return None
-    fm = {}
-    for line in m.group(1).splitlines():
-        if ":" in line:
-            k, v = line.split(":", 1)
-            fm[k.strip()] = v.strip().strip('"').strip("'")
-    return fm
-
-
 def validate_skill(skill_dir: str):
     skill_id = os.path.basename(os.path.normpath(skill_dir))
     print("\n[%s]" % skill_id)
@@ -69,7 +59,11 @@ def validate_skill(skill_dir: str):
         return results
 
     text = io.open(skill_md, "r", encoding="utf-8").read()
-    fm = parse_frontmatter(text)
+    try:
+        fm = parse_frontmatter(text)
+    except ValueError as e:
+        results.append(check("frontmatter 可解析", False, str(e)))
+        return results
     results.append(check("frontmatter 可解析", fm is not None))
     if fm is None:
         return results

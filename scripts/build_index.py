@@ -11,6 +11,10 @@ import os
 import re
 import sys
 
+# 共享 frontmatter 解析器（零依赖，支持多行块/注释/值内冒号）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from frontmatter import parse_frontmatter
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS_DIR = os.path.join(ROOT, "skills")
 README = os.path.join(ROOT, "README.md")
@@ -40,9 +44,11 @@ def main():
             src = os.path.basename(meta.get("source_file") or "")
         if os.path.isfile(skill_md):
             text = io.open(skill_md, "r", encoding="utf-8").read()
-            m = re.search(r"^description:\s*(.+)$", text, re.M)
-            if m:
-                desc = m.group(1).strip().strip('"').strip("'")
+            try:
+                fm = parse_frontmatter(text) or {}
+                desc = (fm.get("description") or "").strip()
+            except ValueError as e:
+                print("  [警告] %s frontmatter 解析失败: %s" % (d, e))
         desc_short = desc[:40] + ("…" if len(desc) > 40 else "")
         rows.append("| [%s](skills/%s/) | %s | %s | `%s` |" % (
             esc(d), esc(d), esc(display), esc(desc_short), esc(src)))
