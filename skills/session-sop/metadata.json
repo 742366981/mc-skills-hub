@@ -1,0 +1,16 @@
+{
+  "name": "session-sop",
+  "display_name": "会话蒸馏SOP",
+  "display_name_en": "Session-to-SOP",
+  "version": "1.0.0",
+  "tags": [
+    "会话蒸馏",
+    "SOP",
+    "从零复刻",
+    "交付文档"
+  ],
+  "source_file": "source/会话蒸馏SOP规范.md",
+  "generated_file": "references/spec.md",
+  "spec_sha256": "e13b8f9d67bf4a1549aa2598ac1fc8679d178f19745cc202de25c455fee8bb19",
+  "updated_at": "2026-12-06"
+}

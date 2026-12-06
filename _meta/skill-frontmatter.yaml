@@ -1,0 +1,16 @@
+# SKILL.md frontmatter 字段定义
+# 必填字段由 scripts/validate.py 校验
+
+name: session-sop                 # 必填：技能 id，与目录名完全一致，kebab-case
+description: >-                   # 必填：一句话说明 + 触发时机 + 触发词，供 Agent 判断何时加载
+  会话蒸馏 SOP 元规范技能：把当前会话蒸馏成自包含、可照着做、从零复刻不翻车的 Markdown SOP。
+  当用户要"把会话整理成 SOP""从零做/还原某系统""按规范产出可复刻文档"时使用。
+display_name: "会话蒸馏SOP"        # 选填：中文显示名，用于索引
+display_name_en: "Session-to-SOP"  # 选填：英文显示名
+version: "1.0.0"                   # 选填：语义化版本 MAJOR.MINOR.PATCH
+description_zh: "..."              # 选填：中文详细描述
+description_en: "..."              # 选填：英文详细描述
+author: "..."                      # 选填：作者
+license: MIT                       # 选填：许可证
+allowed-tools: [Read, Write, Bash, Edit, Glob, Grep]  # 选填：允许使用的工具
+triggers: [会话蒸馏, SOP, 从零复刻]  # 选填：触发词数组
