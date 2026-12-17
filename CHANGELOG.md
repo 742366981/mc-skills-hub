@@ -19,3 +19,4 @@
 - `仓库基建` — 技能 id 统一加 `mc-` 前缀：`session-sop` → `mc-session-sop`、`zero-ai-trace` → `mc-zero-ai-trace`；CONTRIBUTING 命名约定与 docs/模板/脚本示例同步更新；`validate.py` 新增前缀强制校验（校验项 52 → 54）。
 - `mc-zero-ai-trace` — 规范标题改为「零AI痕迹规范」，与文件名及 display_name 一致；删除正名段中针对旧标题的历史注解。
 - `mc-zero-ai-trace` — 终验脚本移除文件后缀白名单，改为按内容识别文本：含 NUL 或非 UTF-8 字节的文件判为二进制跳过，`.ini`/`Dockerfile`/`.env`/无后缀文本均纳入扫描；UTF-8 判定改用增量解码，修复长中文文件因采样截断被误判为二进制而漏扫的问题。源文档内嵌脚本、SKILL.md 说明同步更新，门禁 54/54、自洽 BLOCK 0/REVIEW 0。
+- `mc-zero-ai-trace` — 规范新增「不可触碰边界（硬性铁律）」：只改文字，绝不改代码逻辑/配置值/标识符/任何功能产物，改写前后系统行为必须完全一致；命中落在功能载体上只报告、交人判定，不自动改写。同步写入 SKILL.md 边界节与脚本 docstring，明确终验脚本只读、不写文件。
