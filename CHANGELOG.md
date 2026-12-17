@@ -23,3 +23,4 @@
 - `mc-zero-ai-trace` — 补充「纯文档的适用说明」：README/设计文档/模块内 md 等不含程序功能的文本是主要改写对象，可全文改写；功能载体保护只针对代码与配置，避免铁律误伤纯文档导致规范自我限制。
 - `mc-zero-ai-trace` — 新增「命中后的载体识别」执行步骤：命中后先判位置再决定动作——纯文档/注释/人读文案改写，配置值/标识符/字符串常量只报告不改写，拿不准按功能载体处理；SKILL.md 工作流插入为第 3 步（终验顺延至第 5 步），让铁律可执行、不靠临场判断。
 - `mc-zero-ai-trace` — 第 1 节补「载体识别对照」✗/✓ 正反例（注释/文档/配置值/字符串常量四类），把识别边界用实例钉死；整块纳入显式豁免，自洽声明豁免区由四处增为五处。门禁 54/54、自洽 BLOCK 0/REVIEW 0。
+- `仓库基建` — 架构简化为**单一事实源**：取消 `source → references/spec.md` 的生成机制，两个技能都改为 SKILL.md 直接引用 `source/XXX规范.md`；删除两份 `references/spec.md`、`scripts/sync_spec.py` 及 metadata 中的 `generated_file`/`spec_sha256` 字段。`validate.py` 去掉哈希/双模式分支，改为校验 source 存在、SKILL.md 引用 source 路径且不复制正文；CONTRIBUTING/README/docs 全部改为单一结构口径。门禁 48/48。

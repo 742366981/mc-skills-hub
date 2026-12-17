@@ -6,12 +6,12 @@
 
 ## 这是什么
 
-本仓库长期维护一批 Agent 技能。每个技能由两部分构成：
+本仓库长期维护一批 Agent 技能。每个技能就是一份自包含的规范：
 
-- **原始规范文档**：人类维护的 `.md` 文件，是**唯一的维护真源**
-- **技能包**：可被 Agent 加载的技能目录（`SKILL.md` + `references/` + `scripts/`）
+- **规范全文**：`source/XXX规范.md`，人类维护，也是 Agent 运行时直接读取的**唯一事实源**
+- **技能骨架**：`SKILL.md`（工作流/边界，引用规范全文）+ `scripts/`（配套工具）
 
-**核心原则**：只改原始文档，技能包里的规范全文由脚本同步生成。杜绝"文档说一套、技能跑另一套"的漂移。
+**核心原则**：规范只有一份，就在 `source/`，不多不少。没有副本、没有同步、没有漂移——改规范就是改这一份，Agent 读的也是这一份。
 
 > 命名说明：`mc` 是仓库维护者的团队／个人标识，`skills-hub` 意为「AI Agent 技能中心」。
 
@@ -38,33 +38,27 @@ mc-skills-hub/
 │   ├── skill-spec-template.md # 原始规范文档模板
 │   └── skill-frontmatter.yaml # SKILL.md frontmatter 字段定义
 ├── scripts/                   # 仓库维护脚本
-│   ├── sync_spec.py           # 原始文档 → references/spec.md
-│   ├── validate.py            # 结构/frontmatter/一致性校验
+│   ├── validate.py            # 结构/frontmatter/引用一致性校验
 │   └── build_index.py         # 重建 README 技能索引
 ├── docs/
-│   ├── architecture.md        # 源→生成关系与两层事实源
+│   ├── architecture.md        # 单一事实源结构说明
 │   └── workflow.md            # 日常更新流程
 └── skills/                    # 所有技能
     └── <skill-id>/
-        ├── SKILL.md           # 技能骨架（人工维护，引用 spec.md）
-        ├── references/
-        │   └── spec.md        # 规范全文（由源文档同步生成）
+        ├── SKILL.md           # 技能骨架（人工维护，直接引用 source 规范）
         ├── scripts/           # 配套工具（如交付门禁）
-        ├── source/            # 原始规范文档（唯一真源）
+        ├── source/            # 规范全文（唯一事实源，Agent 直接读取）
         │   └── XXX规范.md
-        └── metadata.json      # 版本/标签/更新时间/生成记录
+        └── metadata.json      # 版本/标签/更新时间
 ```
 
 ## 快速开始
 
 ```bash
-# 1. 改了某个技能的原始文档后，同步到技能包
-python3 scripts/sync_spec.py skills/<skill-id>
-
-# 2. 校验所有技能
+# 1. 校验所有技能
 python3 scripts/validate.py
 
-# 3. 重建 README 索引
+# 2. 重建 README 索引
 python3 scripts/build_index.py
 ```
 

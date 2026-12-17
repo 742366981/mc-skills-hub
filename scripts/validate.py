@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""仓库全量校验：技能结构、frontmatter、命名、源文件与 spec.md 一致性。
+"""仓库全量校验：技能结构、frontmatter、命名、SKILL.md 对 source 的引用一致性。
 
+每个技能只有一份规范：source/XXX规范.md，SKILL.md 直接引用它，没有生成副本。
 用法：python3 scripts/validate.py
 退出码：0 全部通过；非 0 有未通过项。
 """
-import hashlib
 import io
 import json
 import os
@@ -23,20 +23,12 @@ REQUIRED_FRONTMATTER = ["name", "description"]
 # metadata.json 必填字段（与 CONTRIBUTING.md 第四章字段表一致）
 REQUIRED_METADATA = [
     "name", "display_name", "version", "tags",
-    "source_file", "generated_file", "updated_at",
+    "source_file", "updated_at",
 ]
 # 语义化版本 MAJOR.MINOR.PATCH
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 # 技能 id 统一前缀（与 CONTRIBUTING.md 第一章命名约定一致）
 SKILL_ID_PREFIX = "mc-"
-
-
-def sha256_file(path: str) -> str:
-    h = hashlib.sha256()
-    with io.open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
 
 
 def check(label, ok, detail=""):
@@ -50,12 +42,11 @@ def validate_skill(skill_dir: str):
     results = []
 
     skill_md = os.path.join(skill_dir, "SKILL.md")
-    spec_md = os.path.join(skill_dir, "references", "spec.md")
     meta_path = os.path.join(skill_dir, "metadata.json")
+    source_dir = os.path.join(skill_dir, "source")
 
     results.append(check("SKILL.md 存在", os.path.isfile(skill_md)))
-    results.append(check("references/spec.md 存在", os.path.isfile(spec_md)))
-    results.append(check("source/ 目录存在", os.path.isdir(os.path.join(skill_dir, "source"))))
+    results.append(check("source/ 目录存在", os.path.isdir(source_dir)))
     results.append(check("metadata.json 存在", os.path.isfile(meta_path)))
     if not all(results):
         return results
@@ -91,10 +82,6 @@ def validate_skill(skill_dir: str):
     results.append(check("metadata.version 符合语义化版本",
                          bool(SEMVER_RE.match(str(meta.get("version", "")))),
                          "version=%s" % meta.get("version")))
-    results.append(check("metadata.generated_file 固定为 references/spec.md",
-                         meta.get("generated_file") == "references/spec.md",
-                         "generated_file=%s" % meta.get("generated_file")))
-    results.append(check("metadata.spec_sha256 已记录", bool(meta.get("spec_sha256"))))
 
     # SKILL.md 骨架与 metadata 的交叉一致性：防止两处手工字段各自漂移
     for field in ("name", "display_name", "version"):
@@ -103,24 +90,23 @@ def validate_skill(skill_dir: str):
                                  fm.get(field) == meta.get(field),
                                  "SKILL.md=%s metadata=%s" % (fm.get(field), meta.get(field))))
 
+    # 单一事实源：source 文件存在，且 SKILL.md 引用它（不引用任何生成副本）
     src_cfg = meta.get("source_file")
     src = os.path.join(skill_dir, src_cfg) if src_cfg else None
+    results.append(check("源文档存在且位于 source/（source_file=%s）" % src_cfg,
+                         bool(src) and os.path.isfile(src) and os.path.normpath(src).startswith(os.path.normpath(source_dir))))
     if src and os.path.isfile(src):
-        h = sha256_file(src)
-        results.append(check("源文档哈希与 metadata 一致", h == meta.get("spec_sha256"),
-                             "" if h == meta.get("spec_sha256") else "需运行 sync_spec.py"))
-        results.append(check("源文档与 spec.md 内容一致", h == sha256_file(spec_md),
-                             "" if h == sha256_file(spec_md) else "需运行 sync_spec.py"))
-    else:
-        results.append(check("源文档存在（source_file=%s）" % src_cfg, False))
-
-    # SKILL.md 不应复制规范全文的显著片段（以首个二级标题为指纹）
-    spec_text = io.open(spec_md, "r", encoding="utf-8").read()
-    m = re.search(r"^## .+$", spec_text, re.M)
-    if m:
-        fingerprint = m.group(0)
-        results.append(check("SKILL.md 未复制规范正文", fingerprint not in text,
-                             "命中规范章节标题" if fingerprint in text else ""))
+        results.append(check("SKILL.md 引用 source_file 路径", src_cfg in text,
+                             "" if src_cfg in text else "SKILL.md 未引用 %s" % src_cfg))
+        results.append(check("SKILL.md 未引用已废弃的 references/spec.md",
+                             "references/spec.md" not in text))
+        # SKILL.md 不应复制规范正文的显著片段（以 source 首个二级标题为指纹）
+        spec_text = io.open(src, "r", encoding="utf-8").read()
+        m = re.search(r"^## .+$", spec_text, re.M)
+        if m:
+            fingerprint = m.group(0)
+            results.append(check("SKILL.md 未复制规范正文", fingerprint not in text,
+                                 "命中规范章节标题" if fingerprint in text else ""))
     return results
 
 
