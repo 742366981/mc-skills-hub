@@ -9,6 +9,7 @@
 退出码：0=归零；1=有 BLOCK 命中；2=用法错误。
 """
 import argparse
+import codecs
 import pathlib
 import re
 import sys
@@ -53,11 +54,24 @@ DATE_PATTERNS = [
     # AI-TRACE-EXEMPT:END
 ]
 
-TEXT_EXTS = {
-    ".py", ".js", ".jsx", ".ts", ".tsx", ".go", ".java", ".rs", ".c", ".h", ".cpp",
-    ".cs", ".rb", ".php", ".swift", ".kt", ".sh", ".bash", ".sql", ".md", ".markdown",
-    ".yml", ".yaml", ".json", ".toml", ".xml", ".html", ".css", ".vue", ".svelte", ".txt",
-}
+def is_text_file(path):
+    """按内容判定文本，不依赖后缀：含 NUL 字节或无法按 UTF-8 解码即视为二进制。"""
+    try:
+        with path.open("rb") as f:
+            chunk = f.read(8192)
+    except OSError:
+        return False
+    if b"\x00" in chunk:
+        return False
+    try:
+        # 增量解码(final=False)容忍采样末尾被截断的多字节字符；
+        # 只有确属非 UTF-8 的字节序列才判为二进制。
+        codecs.getincrementaldecoder("utf-8")("strict").decode(chunk, final=False)
+    except UnicodeDecodeError:
+        return False
+    return True
+
+
 SKIP_DIRS = {
     ".git", ".svn", ".hg", "node_modules", "venv", ".venv", "__pycache__",
     "site-packages", "dist", "build", "coverage", ".idea", ".vscode",
@@ -108,12 +122,12 @@ def main():
         return 2
     target = pathlib.Path(args.target)
     if target.is_file():
-        files = [target] if target.suffix.lower() in TEXT_EXTS else []
+        files = [target] if is_text_file(target) else []
     elif target.is_dir():
         files = [
             p for p in target.rglob("*")
             if p.is_file()
-            and p.suffix.lower() in TEXT_EXTS
+            and is_text_file(p)
             and not set(p.relative_to(target).parts) & SKIP_DIRS
             and p.stat().st_size <= MAX_BYTES
         ]

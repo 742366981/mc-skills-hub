@@ -60,7 +60,7 @@ triggers: [去AI味, 零AI痕迹, AI痕迹, 清理痕迹, 改写注释, 当前�
 python3 <技能目录>/scripts/zero_ai_trace_check.py <目录或文件>
 ```
 
-脚本检查：七类禁用字面串、日期锚定证据、残缺标点；输出 BLOCK/REVIEW 两级报告，BLOCK>0 时退出码 1。脚本覆盖多格式、自带白名单与豁免标记，规范全文见 `references/spec.md` 第六章。
+脚本检查：七类禁用字面串、日期锚定证据、残缺标点；输出 BLOCK/REVIEW 两级报告，BLOCK>0 时退出码 1。脚本按内容识别任意文本文件（含 `.ini`/`Dockerfile` 等无后缀或任意后缀的配置），自动跳过二进制，自带白名单与豁免标记，规范全文见 `references/spec.md` 第六章。
 
 > BLOCK 未归零不要交付；按报错回到第 2、3 步修正。REVIEW 逐条看过，确属痕迹的改写，确属术语的放过。
 
