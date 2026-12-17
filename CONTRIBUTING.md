@@ -6,8 +6,9 @@
 
 ## 一、技能命名
 
-- 技能目录用 kebab-case：`session-sop`、`pdf-summarizer`
-- 目录名必须与 `SKILL.md` frontmatter 的 `name` 字段完全一致
+- 技能目录用 kebab-case，且**统一以 `mc-` 前缀开头**：`mc-session-sop`、`mc-pdf-summarizer`
+- `mc-` 是仓库标识前缀，用于区分本中心的技能与其他来源；由 `validate.py` 强制校验
+- 目录名必须与 `SKILL.md` frontmatter 及 `metadata.json` 的 `name` 字段三者完全一致
 - 原始规范文档以 `规范.md` 结尾（元规范惯例），产物 SOP 以 `从零通用SOP.md` 结尾——两者角色不同，不可混用
 
 ## 二、新增技能

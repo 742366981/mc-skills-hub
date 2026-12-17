@@ -20,8 +20,8 @@
 <!-- INDEX:START -->
 | 技能 | 名称 | 说明 | 源文档 |
 | :--- | :--- | :--- | :--- |
-| [session-sop](skills/session-sop/) | 会话蒸馏SOP | 会话蒸馏 SOP 元规范技能：把当前会话（聊天记录）蒸馏成一份自包含、可照着做、… | `会话蒸馏SOP规范.md` |
-| [zero-ai-trace](skills/zero-ai-trace/) | 零AI痕迹规范 | 零 AI 痕迹规范技能：把项目文本产出（代码注释、README、文档、commi… | `零AI痕迹规范.md` |
+| [mc-session-sop](skills/mc-session-sop/) | 会话蒸馏SOP | 会话蒸馏 SOP 元规范技能：把当前会话（聊天记录）蒸馏成一份自包含、可照着做、… | `会话蒸馏SOP规范.md` |
+| [mc-zero-ai-trace](skills/mc-zero-ai-trace/) | 零AI痕迹规范 | 零 AI 痕迹规范技能：把项目文本产出（代码注释、README、文档、commi… | `零AI痕迹规范.md` |
 <!-- INDEX:END -->
 
 > 本表由 `scripts/build_index.py` 生成，请勿手工编辑。

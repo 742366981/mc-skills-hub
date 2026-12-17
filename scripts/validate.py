@@ -27,6 +27,8 @@ REQUIRED_METADATA = [
 ]
 # 语义化版本 MAJOR.MINOR.PATCH
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
+# 技能 id 统一前缀（与 CONTRIBUTING.md 第一章命名约定一致）
+SKILL_ID_PREFIX = "mc-"
 
 
 def sha256_file(path: str) -> str:
@@ -71,6 +73,8 @@ def validate_skill(skill_dir: str):
         results.append(check("frontmatter.%s 非空" % k, bool(fm.get(k))))
     results.append(check("frontmatter.name 与目录名一致", fm.get("name") == skill_id,
                          "name=%s 目录=%s" % (fm.get("name"), skill_id)))
+    results.append(check("技能 id 以 mc- 前缀开头", skill_id.startswith(SKILL_ID_PREFIX),
+                         "id=%s 前缀=%s" % (skill_id, SKILL_ID_PREFIX)))
 
     try:
         meta = json.load(io.open(meta_path, "r", encoding="utf-8"))

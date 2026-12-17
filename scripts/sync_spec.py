@@ -3,7 +3,7 @@
 """把技能的原始规范文档逐字复制到 references/spec.md，并把源文档 SHA-256 写入 metadata.json。
 
 用法：
-    python3 scripts/sync_spec.py <skill-id>       # 同步单个技能，如 session-sop
+    python3 scripts/sync_spec.py <skill-id>       # 同步单个技能，如 mc-session-sop
     python3 scripts/sync_spec.py skills/<id>      # 也接受路径写法
     python3 scripts/sync_spec.py --all            # 同步全部技能
     python3 scripts/sync_spec.py --all --check    # 只检查是否需同步，不写文件

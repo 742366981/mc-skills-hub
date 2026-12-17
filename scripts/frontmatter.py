@@ -7,7 +7,7 @@
 并对不支持的写法显式报错，而不是静默误读。
 
 支持的语法：
-    name: session-sop
+    name: mc-session-sop
     description: 单行文本（值内可含冒号，按首个冒号切分）
     description: "带引号的文本"
     description: |-

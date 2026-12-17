@@ -2,10 +2,10 @@
 
 ## 一、一个技能的组成
 
-以种子技能 `session-sop` 为例：
+以种子技能 `mc-session-sop` 为例：
 
 ```
-skills/session-sop/
+skills/mc-session-sop/
 ├── SKILL.md                       # 技能骨架：何时用 / 事实来源 / 工作流 / 边界
 ├── references/
 │   └── spec.md                    # 规范全文：会话蒸馏SOP规范（= 源文档的副本）

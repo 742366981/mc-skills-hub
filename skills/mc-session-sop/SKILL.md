@@ -1,5 +1,5 @@
 ---
-name: session-sop
+name: mc-session-sop
 description: 会话蒸馏 SOP 元规范技能：把当前会话（聊天记录）蒸馏成一份自包含、可照着做、从零复刻不翻车的 Markdown SOP 交付文档。当用户要"把会话整理成 SOP""从零做/还原某系统""写一份能让别人照着做的 SOP/交付文档""新对话还原之前做的功能""按规范产出可复刻文档"时使用。输入是会话，动作是蒸馏（取最新决策、做取舍判断），输出是一份 SOP。触发词：会话蒸馏、SOP、从零落地、从零复刻、从零还原、交付文档、规范文档、照着做不翻车、复刻规范。
 display_name: "会话蒸馏SOP"
 display_name_en: "Session-to-SOP"

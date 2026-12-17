@@ -1,5 +1,5 @@
 ---
-name: zero-ai-trace
+name: mc-zero-ai-trace
 description: 零 AI 痕迹规范技能：把项目文本产出（代码注释、README、文档、commit/PR 文本）中的"AI 过程痕迹"改写为当前状态描述，并用终验脚本扫到 BLOCK 归零。当用户要"去 AI 味""清理 AI 痕迹""改写 AI 化注释/文档""让文本只写当前状态""跑痕迹终验"时使用。输入是含痕迹的文本或代码目录，动作是判定+改写+终验，输出是零痕迹的当前状态文本。触发词：去AI味、零AI痕迹、AI痕迹、清理痕迹、改写注释、当前状态描述、AI化文本、终验归零。
 display_name: "零AI痕迹规范"
 display_name_en: "Zero AI Trace"

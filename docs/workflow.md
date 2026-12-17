@@ -4,13 +4,13 @@
 
 ```bash
 # 1. 编辑源文档
-vim skills/session-sop/source/会话蒸馏SOP规范.md
+vim skills/mc-session-sop/source/会话蒸馏SOP规范.md
 
 # 2. bump 版本
-#    编辑 skills/session-sop/metadata.json 的 version 字段
+#    编辑 skills/mc-session-sop/metadata.json 的 version 字段
 
 # 3. 同步生成 spec.md（会写入新的 spec_sha256）
-python3 scripts/sync_spec.py skills/session-sop
+python3 scripts/sync_spec.py skills/mc-session-sop
 
 # 4. 全量校验
 python3 scripts/validate.py
@@ -19,7 +19,7 @@ python3 scripts/validate.py
 python3 scripts/build_index.py
 
 # 6. 提交
-git add -A && git commit -m "update(session-sop): 调整某某判断规则"
+git add -A && git commit -m "update(mc-session-sop): 调整某某判断规则"
 ```
 
 ## 场景 B：新增一个技能

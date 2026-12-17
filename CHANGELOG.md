@@ -16,3 +16,4 @@
 - `zero-ai-trace` — 新增技能：把项目文本中的 AI 过程痕迹改写为当前状态描述，并以 `scripts/zero_ai_trace_check.py` 终验至 BLOCK 归零；源文档逐字生成 `references/spec.md`。
 - `文档` — CHANGELOG 修正：移除已撤销的 CI 工作流记录，保留实际落地的校验增强记录。
 - `文档` — README 优化：补入仓库地址、统一「技能中心」用词、移除已删除的 CI 结构树条目；CONTRIBUTING 修正误导性的 CI 自动校验说明，改为本地手动门禁。
+- `仓库基建` — 技能 id 统一加 `mc-` 前缀：`session-sop` → `mc-session-sop`、`zero-ai-trace` → `mc-zero-ai-trace`；CONTRIBUTING 命名约定与 docs/模板/脚本示例同步更新；`validate.py` 新增前缀强制校验（校验项 52 → 54）。
