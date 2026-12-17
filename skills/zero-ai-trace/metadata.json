@@ -1,0 +1,16 @@
+{
+  "name": "zero-ai-trace",
+  "display_name": "零AI痕迹规范",
+  "display_name_en": "Zero AI Trace",
+  "version": "1.0.0",
+  "tags": [
+    "去AI味",
+    "AI痕迹",
+    "当前状态描述",
+    "终验归零"
+  ],
+  "source_file": "source/零AI痕迹规范.md",
+  "generated_file": "references/spec.md",
+  "updated_at": "2026-12-17",
+  "spec_sha256": "c20ab6a08de3eeaa4f442a00f2708daaa435f282eb9819c32106eaea60be692f"
+}

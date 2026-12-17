@@ -5,6 +5,13 @@
 ## 2026-12-06
 
 - `session-sop` — 初始入库：从资料库「技能」文件夹导入会话蒸馏SOP规范与 `session-sop` 技能包，建立源→生成的仓库骨架。
-- `仓库基建` — 提交前门禁自动化：新增 `.github/workflows/validate.yml`，push/PR 自动跑同步检查、结构校验与索引一致性检查。
+- `仓库基建` — 曾添加 `.github/workflows/validate.yml` 做提交前门禁自动化，经评估单人维护阶段不需要，已移除，门禁继续靠本地脚本手动执行。
 - `仓库基建` — 强化 `validate.py`：新增 metadata 必填字段、`version` 语义化格式、`generated_file` 固定值校验，以及 SKILL.md 与 metadata 的 `name`/`display_name`/`version` 交叉一致性校验（校验项 13 → 26）。
-- `文档` — 补全 README 中 `mc` 命名说明，仓库结构树补入 `CHANGELOG.md` 与 CI 工作流；更新 CONTRIBUTING 门禁章节。
+- `文档` — 补全 README 中 `mc` 命名说明，仓库结构树补入 `CHANGELOG.md`；更新 CONTRIBUTING 门禁章节。
+
+## 2026-12-17
+
+- `仓库基建` — 新增 `scripts/frontmatter.py` 零依赖解析器，支持 YAML 多行块、注释、值内冒号；`validate.py` 与 `build_index.py` 改用共享解析器，修复多行 description 被误读为 `>-` 的问题。
+- `仓库基建` — 模板通用化：`_meta/skill-spec-template.md` 内嵌的会话蒸馏专用内容抽为占位符，供新增技能复用。
+- `zero-ai-trace` — 新增技能：把项目文本中的 AI 过程痕迹改写为当前状态描述，并以 `scripts/zero_ai_trace_check.py` 终验至 BLOCK 归零；源文档逐字生成 `references/spec.md`。
+- `文档` — CHANGELOG 修正：移除已撤销的 CI 工作流记录，保留实际落地的校验增强记录。
