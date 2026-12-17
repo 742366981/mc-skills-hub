@@ -95,13 +95,15 @@ def scan_text(lines, block_words, review_words, date_patterns, whitelist):
             continue
         if exempt:
             continue
-        # 先移除白名单复合词，避免其组成部分被误报
+        # 白名单只对 REVIEW 生效：移除复合词，避免其中的语境词被误报。
+        # BLOCK 用原始行检测——白名单词可能是某个 BLOCK 词的子串，
+        # 若对遮蔽行检测 BLOCK，此类痕迹会被吃掉造成漏报。
         masked = line
         for w in whitelist:
             masked = masked.replace(w, "")
         for cat, words in block_words.items():
             for w in words:
-                if w in masked:
+                if w in line:
                     out.append(("BLOCK", cat, w, no, line.strip()[:100]))
         for cat, words in review_words.items():
             for w in words:

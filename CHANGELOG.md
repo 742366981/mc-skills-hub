@@ -25,3 +25,4 @@
 - `mc-zero-ai-trace` — 第 1 节补「载体识别对照」✗/✓ 正反例（注释/文档/配置值/字符串常量四类），把识别边界用实例钉死；整块纳入显式豁免，自洽声明豁免区由四处增为五处。门禁 54/54、自洽 BLOCK 0/REVIEW 0。
 - `仓库基建` — 架构简化为**单一事实源**：取消 `source → references/spec.md` 的生成机制，两个技能都改为 SKILL.md 直接引用 `source/XXX规范.md`；删除两份 `references/spec.md`、`scripts/sync_spec.py` 及 metadata 中的 `generated_file`/`spec_sha256` 字段。`validate.py` 去掉哈希/双模式分支，改为校验 source 存在、SKILL.md 引用 source 路径且不复制正文；CONTRIBUTING/README/docs 全部改为单一结构口径。门禁 48/48。
 - `mc-zero-ai-trace` — 第 4 节「记录的归宿」补两处：引言「三类」改「四类」（决策/证据/过程/沟通）、窄口径「核心代码注释」改「以当前状态为职能的产出」；表格后新增「称谓说明」（细节记录文档为占位称谓，接入时映射）与「归宿地的判定豁免」（历史职能载体即细节文档/commit/版本历史/CHANGELOG 里的内容按记录职能对待，不套用第 0 节判断，堵住与全场景无豁免的逻辑冲突）。新增文字经终验 BLOCK 0/REVIEW 0，不自相矛盾。
+- `mc-zero-ai-trace` — 终验脚本修漏报 bug：白名单复合词是某些 BLOCK 词的子串时，原逻辑对遮蔽行检测 BLOCK 导致漏报（如白名单「参考项目」吃掉 BLOCK 词「对齐参考项目」）。改为 BLOCK 用原始行、REVIEW 与日期用遮蔽行；源文档内嵌脚本同步，逐字一致。版本 1.0.0 → 1.0.1；SKILL.md 补「归宿地豁免」边界（commit/PR/CHANGELOG 里的变更记录不改写，只处理对话腔/修饰腔），消解 description 的定位张力。穷举验证 1 个受影响 BLOCK 词已修复、REVIEW 误报保护不变。

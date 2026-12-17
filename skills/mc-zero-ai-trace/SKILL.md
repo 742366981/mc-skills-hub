@@ -3,7 +3,7 @@ name: mc-zero-ai-trace
 description: 零 AI 痕迹规范技能：把项目文本产出（代码注释、README、文档、commit/PR 文本）中的"AI 过程痕迹"改写为当前状态描述，并用终验脚本扫到 BLOCK 归零。当用户要"去 AI 味""清理 AI 痕迹""改写 AI 化注释/文档""让文本只写当前状态""跑痕迹终验"时使用。输入是含痕迹的文本或代码目录，动作是判定+改写+终验，输出是零痕迹的当前状态文本。触发词：去AI味、零AI痕迹、AI痕迹、清理痕迹、改写注释、当前状态描述、AI化文本、终验归零。
 display_name: "零AI痕迹规范"
 display_name_en: "Zero AI Trace"
-version: "1.0.0"
+version: "1.0.1"
 description_zh: "把项目文本中的 AI 过程痕迹改写为当前状态描述，并以终验脚本扫至 BLOCK 归零的通用规范"
 description_en: "A general spec that rewrites AI process traces in project text into current-state descriptions and verifies BLOCK hits reach zero."
 author: "WorkBuddy User"
@@ -57,6 +57,7 @@ triggers: [去AI味, 零AI痕迹, AI痕迹, 清理痕迹, 改写注释, 当前�
 
 - 写规则本身与因果机制，不写决策来处、时间戳、证据过程
 - 删掉的痕迹按归宿安置：决策/证据→细节文档，变更过程→commit/版本历史，过程沟通→不落盘
+- 归宿地（细节文档、commit/版本历史、CHANGELOG）里的变更记录按记录职能对待，不计入痕迹、不改写；只处理其中的对话腔、修饰腔等文字痕迹（判据在规范第 4 节）
 - 正文全程中文，清理残缺标点
 
 ### 第 5 步：跑终验门禁（必做）
@@ -78,4 +79,5 @@ python3 <技能目录>/scripts/zero_ai_trace_check.py <目录或文件>
 - 纯文档（README、设计文档、模块内 `*.md` 等本身不含程序功能的文本）是规范的主要改写对象，可全文改写；功能载体保护只针对代码与配置，不施加于纯文档
 - 规范不产生业务事实——事实来自代码/文档/用户，规范只决定"写不写、怎么改"
 - 规范自身通过成对豁免标记（`AI-TRACE-EXEMPT:START/END`）自洽：只豁免"讨论规范本身"的文本，不豁免普通项目产出
+- 归宿地豁免：commit message、PR 正文、CHANGELOG、版本历史等历史载体里的变更过程记录是合法内容，不按痕迹改写；只有其中的对话腔、修饰腔等文字痕迹才处理（见规范第 4 节）
 - 终验是必要条件，不是充分条件：脚本归零只证明无字面痕迹，语义正确性仍需人读确认
