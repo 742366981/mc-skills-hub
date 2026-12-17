@@ -62,7 +62,7 @@ python3 scripts/validate.py                # 必须通过（退出码 0）
 python3 scripts/build_index.py             # 索引与技能目录一致
 ```
 
-`.github/workflows/validate.yml` 会在 push 与 pull_request 时自动跑同一套门禁。CI 红了不要合并；本地先按上面三条命令复现再修。
+提交前务必在本地手动跑完上面三条门禁，全部通过再提交。仓库当前未配置 CI 自动校验，门禁靠维护者自觉执行。
 
 `validate.py` 会检查：
 

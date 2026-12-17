@@ -1,6 +1,8 @@
 # mc-skills-hub
 
-> 技能仓库：一份原始规范文档（`.md`）→ 一个可加载的 Agent 技能包。
+> AI Agent 技能中心：一份原始规范文档（`.md`）→ 一个可加载的 Agent 技能包。
+
+**仓库地址**：https://github.com/742366981/mc-skills-hub
 
 ## 这是什么
 
@@ -11,7 +13,7 @@
 
 **核心原则**：只改原始文档，技能包里的规范全文由脚本同步生成。杜绝"文档说一套、技能跑另一套"的漂移。
 
-> 命名说明：`mc` 是仓库维护者的团队／个人标识，`skills-hub` 意为「AI Agent 技能中枢」。本仓库集中维护一批可加载的 Agent 技能包。
+> 命名说明：`mc` 是仓库维护者的团队／个人标识，`skills-hub` 意为「AI Agent 技能中心」。
 
 ## 技能索引
 
@@ -32,8 +34,6 @@ mc-skills-hub/
 ├── CONTRIBUTING.md            # 维护规范：新增/更新/校验流程
 ├── CHANGELOG.md               # 变更日志
 ├── LICENSE                    # MIT
-├── .github/workflows/
-│   └── validate.yml           # CI：push/PR 自动跑门禁校验
 ├── _meta/                     # 模板与字段定义
 │   ├── skill-spec-template.md # 原始规范文档模板
 │   └── skill-frontmatter.yaml # SKILL.md frontmatter 字段定义

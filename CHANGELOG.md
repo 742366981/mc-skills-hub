@@ -15,3 +15,4 @@
 - `仓库基建` — 模板通用化：`_meta/skill-spec-template.md` 内嵌的会话蒸馏专用内容抽为占位符，供新增技能复用。
 - `zero-ai-trace` — 新增技能：把项目文本中的 AI 过程痕迹改写为当前状态描述，并以 `scripts/zero_ai_trace_check.py` 终验至 BLOCK 归零；源文档逐字生成 `references/spec.md`。
 - `文档` — CHANGELOG 修正：移除已撤销的 CI 工作流记录，保留实际落地的校验增强记录。
+- `文档` — README 优化：补入仓库地址、统一「技能中心」用词、移除已删除的 CI 结构树条目；CONTRIBUTING 修正误导性的 CI 自动校验说明，改为本地手动门禁。
