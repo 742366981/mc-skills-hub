@@ -83,14 +83,33 @@ SKIP_DIRS = {
 MAX_BYTES = 1024 * 1024
 
 
+def exempt_kind(line):
+    """整行恰为豁免标记时返回 start/end，否则 None。
+    允许裸标记与 <!-- -->、#、// 注释包裹，标记必须独占该行；
+    仅在文字中提到标记字面串不算，避免误开豁免吞掉后续命中。"""
+    s = line.strip()
+    if s.startswith("<!--") and s.endswith("-->"):
+        s = s[4:-3].strip()
+    elif s.startswith("#"):
+        s = s[1:].strip()
+    elif s.startswith("//"):
+        s = s[2:].strip()
+    if s == EXEMPT_START:
+        return "start"
+    if s == EXEMPT_END:
+        return "end"
+    return None
+
+
 def scan_text(lines, block_words, review_words, date_patterns, whitelist):
     exempt = False
     out = []
     for no, line in enumerate(lines, 1):
-        if EXEMPT_START in line:
+        kind = exempt_kind(line)
+        if kind == "start":
             exempt = True
             continue
-        if EXEMPT_END in line:
+        if kind == "end":
             exempt = False
             continue
         if exempt:
@@ -126,16 +145,18 @@ def main():
         ap.print_help()
         return 2
     target = pathlib.Path(args.target)
+    skipped_large = 0
     if target.is_file():
         files = [target] if is_text_file(target) else []
     elif target.is_dir():
-        files = [
+        candidates = [
             p for p in target.rglob("*")
             if p.is_file()
             and is_text_file(p)
             and not set(p.relative_to(target).parts) & SKIP_DIRS
-            and p.stat().st_size <= MAX_BYTES
         ]
+        files = [p for p in candidates if p.stat().st_size <= MAX_BYTES]
+        skipped_large = len(candidates) - len(files)
     else:
         print("路径不存在: %s" % target, file=sys.stderr)
         return 2
@@ -155,6 +176,9 @@ def main():
 
     print("=== 零 AI 痕迹终验 ===")
     print("扫描文件: %d 个" % len(files))
+    if skipped_large:
+        print("提示：%d 个文本文件超过 %d 字节上限被跳过（单文件直传仍会检查）"
+              % (skipped_large, MAX_BYTES))
     for label, group in (("BLOCK 确定痕迹", blocks), ("REVIEW 需人工复核", reviews)):
         if args.review and label.startswith("BLOCK"):
             continue

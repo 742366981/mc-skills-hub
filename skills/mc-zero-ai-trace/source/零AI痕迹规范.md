@@ -65,7 +65,7 @@
 
 <!-- AI-TRACE-EXEMPT:END -->
 
-终验脚本按文件内容识别文本，不依赖扩展名：`.ini`、`.conf`、`.env`、`Dockerfile` 以及任意后缀或无后缀的纯文本均在扫描范围；含 NUL 字节或非 UTF-8 编码的二进制文件自动跳过。版本协作文本（commit / PR 正文）在提交环节按同一词表人工复核。
+终验脚本按文件内容识别文本，不依赖扩展名：`.ini`、`.conf`、`.env`、`Dockerfile` 以及任意后缀或无后缀的纯文本均在扫描范围；含 NUL 字节或非 UTF-8 编码的二进制文件自动跳过。目录扫描设单文件 1 MB 上限（工程保护，避免超大文件拖慢扫描），超限文件跳过并在报告中提示数量；直接指定该单文件则仍会检查。版本协作文本（commit / PR 正文）在提交环节按同一词表人工复核。
 
 ## 2. 判定标准（七类）
 
@@ -74,7 +74,7 @@
 | 类别 | 判定特征（引号内为被禁止的字面串） | 当前状态写法 |
 |:---|:---|:---|
 | ① 溯源 / 拍板 | 「用户决策 20XX-XX-XX」「用户明确」「用户指定」「拍板」「对齐参考项目 xxx」「根据用户要求」「经确认」「按指示」 | 直接陈述当前行为与依据 |
-| ② 历史演进词 | 「旧实现」「原先」「原来的」「已删除」「已废弃」「已下线」「已移除」「已迁移」「已过时」「废止」「取代」「BREAKING」「变化：删除…」及一切「不再…」句式 | 只写当前生效状态；变更过程归版本历史 |
+| ② 历史演进词 | 「旧实现」「原先」「原来的」「已删除」「已废弃」「已下线」「已移除」「已迁移」「已过时」「废止」「BREAKING」「变化：删除…」 | 只写当前生效状态；变更过程归版本历史。「取代」「不再」属语境边界词，归 REVIEW，见下方两级判定 |
 | ③ 证据日期锚定 | 代码注释中的「实测 20XX-XX-XX」「自 20XX-XX 起」「生产事故 · 20XX-XX-XX」等一切日期锚定的证据句 | 结论写进注释；证据本体（采集时刻、数据、场景）落专门文档 |
 | ④ 引用与元话语 | 「详见」「参见」「参考 xxx」「按规范」「见上文」「如前所述」「如上所述」「综上所述」「值得注意的是」「需要指出的是」「总而言之」「以下是」「本节介绍」「本文将」 | 把当前生效的标准本身写进注释；文档正文直接展开内容 |
 | ⑤ 对话腔 | 「好的」「明白了」「我来」「为您」「帮您」「已按要求」「抱歉」 | 陈述事实与行为，删除对话过程 |
@@ -87,7 +87,7 @@
 
 引号内的字面串即被禁止的目标串，供终验直接取用；引号外的描述文字本身不含禁词。
 
-**两级判定**：确定性痕迹（溯源、历史演进、元话语结构自指、对话腔、含糊修饰、残缺标点）列为 BLOCK，命中即改；语境相关词（"详见/参见/参考/按规范/我来/不再/取代"）列为 REVIEW——它们在"讨论规范、引用术语、描述当前否定状态"时是正常用词，只提示、由人按语义判定，不判失败。终验脚本对 REVIEW 逐条列出，对 BLOCK 计失败。
+**两级判定**：确定性痕迹（溯源、历史演进、元话语结构自指、对话腔、含糊修饰、残缺标点）列为 BLOCK，命中即改；语境相关词（"详见/参见/参考/按规范/我来/不再/取代"）列为 REVIEW——它们在"讨论规范、引用术语、描述当前否定状态"时是正常用词，只提示、由人按语义判定，不判失败；证据日期锚定（第③类）同列 REVIEW——日期可能指向合法的版本历史，需人工判定是痕迹还是正当记录。终验脚本对 REVIEW 逐条列出，对 BLOCK 计失败。
 
 "可能 / 也许"的边界：开放条件陈述（连接池耗尽时可能触发超时）描述风险空间，通过；结论的不确定表述属结论悬置，禁止（示例见上表⑥类）。
 
@@ -263,14 +263,33 @@ SKIP_DIRS = {
 MAX_BYTES = 1024 * 1024
 
 
+def exempt_kind(line):
+    """整行恰为豁免标记时返回 start/end，否则 None。
+    允许裸标记与 <!-- -->、#、// 注释包裹，标记必须独占该行；
+    仅在文字中提到标记字面串不算，避免误开豁免吞掉后续命中。"""
+    s = line.strip()
+    if s.startswith("<!--") and s.endswith("-->"):
+        s = s[4:-3].strip()
+    elif s.startswith("#"):
+        s = s[1:].strip()
+    elif s.startswith("//"):
+        s = s[2:].strip()
+    if s == EXEMPT_START:
+        return "start"
+    if s == EXEMPT_END:
+        return "end"
+    return None
+
+
 def scan_text(lines, block_words, review_words, date_patterns, whitelist):
     exempt = False
     out = []
     for no, line in enumerate(lines, 1):
-        if EXEMPT_START in line:
+        kind = exempt_kind(line)
+        if kind == "start":
             exempt = True
             continue
-        if EXEMPT_END in line:
+        if kind == "end":
             exempt = False
             continue
         if exempt:
@@ -306,16 +325,18 @@ def main():
         ap.print_help()
         return 2
     target = pathlib.Path(args.target)
+    skipped_large = 0
     if target.is_file():
         files = [target] if is_text_file(target) else []
     elif target.is_dir():
-        files = [
+        candidates = [
             p for p in target.rglob("*")
             if p.is_file()
             and is_text_file(p)
             and not set(p.relative_to(target).parts) & SKIP_DIRS
-            and p.stat().st_size <= MAX_BYTES
         ]
+        files = [p for p in candidates if p.stat().st_size <= MAX_BYTES]
+        skipped_large = len(candidates) - len(files)
     else:
         print("路径不存在: %s" % target, file=sys.stderr)
         return 2
@@ -335,6 +356,9 @@ def main():
 
     print("=== 零 AI 痕迹终验 ===")
     print("扫描文件: %d 个" % len(files))
+    if skipped_large:
+        print("提示：%d 个文本文件超过 %d 字节上限被跳过（单文件直传仍会检查）"
+              % (skipped_large, MAX_BYTES))
     for label, group in (("BLOCK 确定痕迹", blocks), ("REVIEW 需人工复核", reviews)):
         if args.review and label.startswith("BLOCK"):
             continue
