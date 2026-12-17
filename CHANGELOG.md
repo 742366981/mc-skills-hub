@@ -17,3 +17,4 @@
 - `文档` — CHANGELOG 修正：移除已撤销的 CI 工作流记录，保留实际落地的校验增强记录。
 - `文档` — README 优化：补入仓库地址、统一「技能中心」用词、移除已删除的 CI 结构树条目；CONTRIBUTING 修正误导性的 CI 自动校验说明，改为本地手动门禁。
 - `仓库基建` — 技能 id 统一加 `mc-` 前缀：`session-sop` → `mc-session-sop`、`zero-ai-trace` → `mc-zero-ai-trace`；CONTRIBUTING 命名约定与 docs/模板/脚本示例同步更新；`validate.py` 新增前缀强制校验（校验项 52 → 54）。
+- `mc-zero-ai-trace` — 规范标题改为「零AI痕迹规范」，与文件名及 display_name 一致；删除正名段中针对旧标题的历史注解。
