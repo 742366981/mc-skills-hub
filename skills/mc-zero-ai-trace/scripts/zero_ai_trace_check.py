@@ -80,7 +80,7 @@ SKIP_DIRS = {
     "site-packages", "dist", "build", "coverage", ".idea", ".vscode",
     ".pytest_cache", ".mypy_cache", ".tox",
 }
-MAX_BYTES = 1024 * 1024
+MAX_BYTES = 10 * 1024 * 1024
 
 
 def exempt_kind(line):

@@ -3,7 +3,7 @@ name: mc-zero-ai-trace
 description: 零 AI 痕迹规范技能：把项目文本产出（代码注释、README、文档、commit/PR 文本）中的"AI 过程痕迹"改写为当前状态描述，并用终验脚本扫到 BLOCK 归零。当用户要"去 AI 味""清理 AI 痕迹""改写 AI 化注释/文档""让文本只写当前状态""跑痕迹终验"时使用。输入是含痕迹的文本或代码目录，动作是判定+改写+终验，输出是零痕迹的当前状态文本。触发词：去AI味、零AI痕迹、AI痕迹、清理痕迹、改写注释、当前状态描述、AI化文本、终验归零。
 display_name: "零AI痕迹规范"
 display_name_en: "Zero AI Trace"
-version: "1.0.2"
+version: "1.0.3"
 description_zh: "把项目文本中的 AI 过程痕迹改写为当前状态描述，并以终验脚本扫至 BLOCK 归零的通用规范"
 description_en: "A general spec that rewrites AI process traces in project text into current-state descriptions and verifies BLOCK hits reach zero."
 author: "WorkBuddy User"
@@ -68,7 +68,7 @@ triggers: [去AI味, 零AI痕迹, AI痕迹, 清理痕迹, 改写注释, 当前�
 python3 <技能目录>/scripts/zero_ai_trace_check.py <目录或文件>
 ```
 
-脚本检查：七类禁用字面串、日期锚定证据、残缺标点；输出 BLOCK/REVIEW 两级报告，BLOCK>0 时退出码 1。脚本按内容识别任意文本文件（含 `.ini`/`Dockerfile` 等无后缀或任意后缀的配置），自动跳过二进制，目录扫描设 1 MB 单文件上限（超限文件报告数量、直传单文件仍检查），自带白名单与严格整行匹配的豁免标记；脚本词表与用法见 `source/零AI痕迹规范.md` 第六章。
+脚本检查：七类禁用字面串、日期锚定证据、残缺标点；输出 BLOCK/REVIEW 两级报告，BLOCK>0 时退出码 1。脚本按内容识别任意文本文件（含 `.ini`/`Dockerfile` 等无后缀或任意后缀的配置），自动跳过二进制，目录扫描设 10 MB 单文件上限（超限文件报告数量、直传单文件仍检查），自带白名单与严格整行匹配的豁免标记；脚本词表与用法见 `source/零AI痕迹规范.md` 第六章。
 
 > BLOCK 未归零不要交付；按报错回到第 2、3 步修正。REVIEW 逐条看过，确属痕迹的改写，确属术语的放过。
 
