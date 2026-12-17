@@ -15,4 +15,3 @@
 - `仓库基建` — 模板通用化：`_meta/skill-spec-template.md` 内嵌的会话蒸馏专用内容抽为占位符，供新增技能复用。
 - `zero-ai-trace` — 新增技能：把项目文本中的 AI 过程痕迹改写为当前状态描述，并以 `scripts/zero_ai_trace_check.py` 终验至 BLOCK 归零；源文档逐字生成 `references/spec.md`。
 - `文档` — CHANGELOG 修正：移除已撤销的 CI 工作流记录，保留实际落地的校验增强记录。
-- `文档` — 新增 `CODEBUDDY.md` 项目背景文件（WorkBuddy 新对话自动加载），说明项目定位、单一真源机制、技能清单与维护工作流；README 结构树同步补入该文件并移除已撤销的 CI 条目。

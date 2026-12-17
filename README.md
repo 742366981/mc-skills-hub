@@ -30,9 +30,10 @@
 mc-skills-hub/
 ├── README.md                  # 本文件（索引由脚本生成）
 ├── CONTRIBUTING.md            # 维护规范：新增/更新/校验流程
-├── CODEBUDDY.md               # 项目背景（新对话自动加载）
 ├── CHANGELOG.md               # 变更日志
 ├── LICENSE                    # MIT
+├── .github/workflows/
+│   └── validate.yml           # CI：push/PR 自动跑门禁校验
 ├── _meta/                     # 模板与字段定义
 │   ├── skill-spec-template.md # 原始规范文档模板
 │   └── skill-frontmatter.yaml # SKILL.md frontmatter 字段定义
