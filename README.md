@@ -42,7 +42,8 @@ mc-skills-hub/
 │   └── build_index.py         # 重建 README 技能索引
 ├── docs/
 │   ├── architecture.md        # 单一事实源结构说明
-│   └── workflow.md            # 日常更新流程
+│   ├── workflow.md            # 日常更新流程
+│   └── workbuddy-project-instruction.md # WorkBuddy 平台项目指令的备份
 └── skills/                    # 所有技能
     └── <skill-id>/
         ├── SKILL.md           # 技能骨架（人工维护，直接引用 source 规范）
